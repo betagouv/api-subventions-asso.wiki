@@ -8,6 +8,6 @@ Nos apprentissages :
 
 1. Les données
 * CHORUS
-* Osiris / Le compte asso
+* [Osiris / Le compte asso](https://github.com/betagouv/datasubvention/wiki/Osiris---le-compte-asso)
 
 2. Les APIs
