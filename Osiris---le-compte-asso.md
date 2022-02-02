@@ -8,7 +8,7 @@ Le Compte asso : est le front dédié aux associations pour déposer leurs deman
 
 Ces deux outils sont portés par la DJEPVA et essentiellement ( quasi exclusivement ) utilisés par la DJEPVA.
 
-Les données :
+## Les données du Compte Asso :
 Côté compte asso on a qu'un seul type de fichiers en export, au format CSV.
 Ces fichiers contiennent deux données essentielles pour faire des "jointures" : le numéro de dossier LCA ( identifiant du dossier dans le compte asso que l'on va retrouver dans les dossiers Osiris ), le numéro de SIRET qui identifie un établissement appartenant à une association ( parce que ce n'est pas l'association qui fait une demande mais l'un des établissements de l'association ).
 
@@ -20,3 +20,10 @@ On retrouve entre autres et pas toujours rempli (nous listons ici les données q
 * Le service instructeur
 * L'état du dossier dans le pipe de demande d'instruction et au delà
 * Le CRF pour Compte Rendu Financier
+
+## Les données de Osiris :
+Les données Osiris sont exportées en trois fichiers.
+
+### Partie dossier
+### Partie Actions
+### Partie résultat
