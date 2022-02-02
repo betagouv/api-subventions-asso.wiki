@@ -22,8 +22,13 @@ On retrouve entre autres et pas toujours rempli (nous listons ici les données q
 * Le CRF pour Compte Rendu Financier
 
 ## Les données de Osiris :
-Les données Osiris sont exportées en trois fichiers.
+Les données Osiris sont exportées en trois fichiers. Les données de ces fichiers peuvent être liées ("jointure"). Dans le fichier actions on a le numéro LCA ( dans la colonne numéro de dossier compte asso ). On retrouve cette colonne dans le fichier dossiers. Dans actions et évaluations on retrouve une colonne numéro action osiris qui fait référence à la colonne du même nom dans le fichier actions.
 
-### Partie dossier
-### Partie Actions
-### Partie résultat
+### Partie dossiers
+Un dossier représente une demande de subvention.
+
+### Partie actions
+Une demande de subvention est liée à la mise en place de une ou plusieurs actions ( par exemple deux recrutements, l'un puis l'autre ).
+
+### Partie actions évaluation
+Un an après une action, elle est évaluée.
