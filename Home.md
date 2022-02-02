@@ -7,4 +7,7 @@ Pourquoi on fait ce blog ? On n'est pas les premiers à adresser le problème. P
 Nos apprentissages :
 
 1. Les données
-1. Les APIs
+* CHORUS
+* Osiris / Le compte asso
+
+2. Les APIs
