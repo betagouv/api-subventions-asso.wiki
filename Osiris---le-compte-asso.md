@@ -9,4 +9,14 @@ Le Compte asso : est le front dédié aux associations pour déposer leurs deman
 Ces deux outils sont portés par la DJEPVA et essentiellement ( quasi exclusivement ) utilisés par la DJEPVA.
 
 Les données :
-Côté compte asso on a qu'un seul type de fichiers en export, au format CSV. 
+Côté compte asso on a qu'un seul type de fichiers en export, au format CSV.
+Ces fichiers contiennent deux données essentielles pour faire des "jointures" : le numéro de dossier LCA ( identifiant du dossier dans le compte asso que l'on va retrouver dans les dossiers Osiris ), le numéro de SIRET qui identifie un établissement appartenant à une association ( parce que ce n'est pas l'association qui fait une demande mais l'un des établissements de l'association ).
+
+On retrouve entre autres et pas toujours rempli (nous listons ici les données qui nous semblent pertinentes pour notre démarche):
+* Le nom du dispositif de financement, et le sous-dispositif. 
+* On sait si c'est une demande pluri-annuelle et du coup l'année ou le financement démarre et se finit.
+* La date de création et la date de transmission de la demande au service instructeur.
+* L'identifiant du créateur ( souvent une adresse mail ).
+* Le service instructeur
+* L'état du dossier dans le pipe de demande d'instruction et au delà
+* Le CRF pour Compte Rendu Financier
