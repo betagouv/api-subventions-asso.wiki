@@ -46,6 +46,12 @@ Des informations plus spécifiques sur l'association :
 ### Partie actions
 Une demande de subvention est liée à la mise en place de une ou plusieurs actions ( par exemple deux recrutements, l'un puis l'autre ).
 
+* le numéro d'action Osiris qui sert d'identifiant de l'action
+* le numéro de dossier compte asso qui nous permet de relier les actions osiris aux dossiers compte asso ( et aux dossier osiris par transitivité )
+
+Il y a plein d'autres informations que l'on exploite pas pour l'instant.
+
 ### Partie actions évaluation
 Un an après une action, elle est évaluée.
 
+On n'exploite pas encore cette partie des données.
