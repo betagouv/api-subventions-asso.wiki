@@ -27,8 +27,25 @@ Les données Osiris sont exportées en trois fichiers. Les données de ces fichi
 ### Partie dossiers
 Un dossier représente une demande de subvention.
 
+* osiris ID un identifiant interne du dossier dans Osiris
+* numéro de dossier compte asso qui nous permet de lier une demande compte asso à osiris
+* un numéro d'EJ ( engagement Juridique ) qui va nous permettre de lier l'information à des données Chorus
+* le numéro RNA parfois vide
+* le numéro SIRET
+* le nom de l'association
+* la date de la commission qui permet de définir si le dossier a été instruit et validé ou refusé
+* un état du dossier ( à évaluer, rejeté, renvoyé au compte asso )
+* pluriannualité qui nous informe si la demande est renouvelable ou pas
+Des informations plus spécifiques sur l'association :
+* est-ce le siège de l'association ( oui ou non )
+* adresse de l'établissement ( voie, code postal, commune )
+* IBAN et BIC de l'établissement
+* un représentant légal de la demande ( civilité, nom, prénom, fonction, courriel )
+* montant total accordé ( on a aussi le demandé, le proposé )
+
 ### Partie actions
 Une demande de subvention est liée à la mise en place de une ou plusieurs actions ( par exemple deux recrutements, l'un puis l'autre ).
 
 ### Partie actions évaluation
 Un an après une action, elle est évaluée.
+
