@@ -20,7 +20,7 @@ En réalité une association doit demander un numéro SIREN si elle souhaite : d
 Le code NIC est un numéro interne de classement servant d'identifiant d'un établissement en interne à l'INSEE.
 
 2. Les données
-* CHORUS
+* [CHORUS](https://github.com/betagouv/datasubvention/wiki/Chorus)
 * [Osiris / Le compte asso](https://github.com/betagouv/datasubvention/wiki/Osiris---le-compte-asso)
 
 3. Les APIs
