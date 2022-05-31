@@ -1,0 +1,58 @@
+# Documentation API & Guide d'intégration   
+
+Bienvenue dans la documentation de l'api Data.Subvention ! 
+Vous trouverez ici des explications sur le fonctionnement de l'api, vous trouverez également un guide d'intégration de l'api.
+
+En cas de question sur l'api, n'hésitez pas à nous contacter à contact@datasubvention.beta.gouv.fr.
+
+## Démarrage rapide de l'intégration
+
+### Ce que vous devez savoir : 
+
+L'API est en cours de développement et son évolution est assez rapide, en principe nous ne faisons pas de modification pouvant rendre votre intégration obsolète, néanmoins de nouvelles fonctionnalités sorte régulièrement, elles peuvent engendrer des effets de bord non-désirer.   
+Nous pouvons que vous encourage à vous tenir au courant de ses avancées.
+
+L'API est une api HTTP dont l'adresse se trouve [ICI](https://api-subvention-asso-prod.osc-secnum-fr1.scalingo.io/).   
+Vous pouvez retrouver le Swagger [ICI](https://api-subvention-asso-prod.osc-secnum-fr1.scalingo.io/docs).   
+
+Elle comprend une partie qui est accessible sans authentification qui contient :
+- Des routes pour l'inscription, la connections…
+- Des routes qui fournisse des données ouvertes (/open-data/quelque-chose)
+
+La seconde partie est accessible uniquement après authentification, toutes les routes sont accessibles suite à une authentification sauf les routes dites "admin" qui elle ne sont accessibles qu'aux administrateurs de la plateforme.   
+
+À l'heure actuelle, l'api utilise exclusivement le format JSON pour ses entrées comme pour ses sorties. Plusieurs de format devraient être acceptés dans le futur (Pas de date de prévu pour le moment).
+
+Si vous développez votre intégration avec TypeScript, vous pouvez retrouver tous les types de retour [ici](https://github.com/betagouv/api-subventions-asso/tree/PROD/packages/dto)
+
+### Partie 1 : Inscription à la plateforme
+
+Pour pouvoir utiliser l'api, vous devez disposer d'un compte utilisateur sur notre plateforme.
+La plateforme étant dédiée principalement aux agents de l'État, vous devez avoirs une adresse mail gouvernemental pour pouvoir vous inscrire.
+
+Vous pouvez vous inscrire soit : 
+- Via la plateforme : https://datasubvention.beta.gouv.fr/auth/signup
+- Via l'api : [/auth/signup](https://api-subvention-asso-prod.osc-secnum-fr1.scalingo.io/docs/#/Authentification%20Controller/Signup)
+
+Une fois inscrit, vous recevrez un mail pour activer votre compte.
+Une fois votre compte actif, vous pourrez commencer à utiliser la plateforme
+
+### Partie 2 : Connexion à la plateforme
+
+Pour le moment, l'api ne fait pas de distinction entre un utilisateur de la plateforme et un consommateur de l'api (une autre api, un logiciel, ext...).   
+Vous devez donc vous connectez comme un utilisateur lambda pour avoirs accès à votre token d'authentification.
+
+**`/!\ /!\ /!\ Un token d'authentification n'est valide que deux jours suivant la dernière requête à l'api /!\ /!\ /!\`**
+
+Cette limitation est liée à la non-distinction entre un utilisateur lambda et une autre plateforme.   
+Si vous consommez au moins une fois tous les deux jours l'api alors votre token ne devrais pas changer.
+
+Lien vers la documentation : [/auth/login](https://api-subvention-asso-prod.osc-secnum-fr1.scalingo.io/docs/#/Authentification%20Controller/Login) 
+
+À la connexion, l'api vous renvoie un token et une date d'expiration ([Voir ici](https://github.com/betagouv/api-subventions-asso/blob/PROD/packages/dto/auth/LoginDtoResponse.ts)). Ce token est votre token d'authentification.
+
+Pour authentifier vos prochaines requête à l'api, vous devez passer ce token via l'une de ces possibilités : 
+ - Un attribut token dans le body de votre requête
+ - Un attribut token dans la query de votre requête
+ - Un attribut x-access-token dans les headers de votre requête (Cette solution est la plus élégante)
+
