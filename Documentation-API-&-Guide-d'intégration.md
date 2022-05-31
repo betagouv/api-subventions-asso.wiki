@@ -51,8 +51,11 @@ Lien vers la documentation : [/auth/login](https://api-subvention-asso-prod.osc
 
 À la connexion, l'api vous renvoie un token et une date d'expiration ([Voir ici](https://github.com/betagouv/api-subventions-asso/blob/PROD/packages/dto/auth/LoginDtoResponse.ts)). Ce token est votre token d'authentification.
 
-Pour authentifier vos prochaines requête à l'api, vous devez passer ce token via l'une de ces possibilités : 
+Pour authentifier vos prochaines requêtes à l'api, vous devez passer ce token via l'une de ces possibilités : 
  - Un attribut token dans le body de votre requête
  - Un attribut token dans la query de votre requête
  - Un attribut x-access-token dans les headers de votre requête (Cette solution est la plus élégante)
 
+### Partie 3 : Votre première requête
+
+Pour l'exemple nous allons récupérer les informations sur l'association MOUVEMENT ATD QUART MONDE (RNA: W751003066)
