@@ -1,5 +1,3 @@
-# Documentation API & Guide d'intégration   
-
 Bienvenue dans la documentation de l'api Data.Subvention ! 
 Vous trouverez ici des explications sur le fonctionnement de l'api, vous trouverez également un guide d'intégration de l'api.
 
