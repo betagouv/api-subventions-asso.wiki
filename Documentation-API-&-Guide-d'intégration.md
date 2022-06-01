@@ -58,4 +58,9 @@ Pour authentifier vos prochaines requêtes à l'api, vous devez passer ce token 
 
 ### Partie 3 : Votre première requête
 
-Pour l'exemple nous allons récupérer les informations sur l'association MOUVEMENT ATD QUART MONDE (RNA: W751003066)
+Pour l'exemple, nous allons récupérer les informations sur l'association MOUVEMENT ATD QUART MONDE (RNA: W751003066).
+
+
+`
+curl --location --request GET 'API_LINK/search/association/W751003066' --header 'x-access-token: TOKEN_AUTH'
+`
