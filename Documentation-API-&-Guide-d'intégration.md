@@ -62,3 +62,71 @@ Pour l'exemple, nous allons récupérer les informations sur l'association MOUVE
 `
 curl --location --request GET 'API_LINK/search/association/W751003066' --header 'x-access-token: TOKEN_AUTH'
 `
+
+Vous devriez recevoir une réponse au format :
+```
+{
+   sucess: true,
+   association: // Les données sur l'association
+}
+```
+
+### Partie 4 : Comprendre le retour
+Les données retournées dans via l'api ont un format qui permet d'identifier d'où viens la donnée et ça date de mises à jour.
+
+Une donnée est représentée via le format :
+```
+interface ProviderValue<T=unknown> {
+    provider: string,
+    type: string,
+    last_update: Date,
+    value: T,
+}
+```
+
+Si plusieurs sources peuvent fournir la même donnée, alors le format est une liste contenant des objets (au format précédent), pour vous donnée un peu plus de contexte, admettons que vous souhaitez retrouver l'adresse d'un établissement X.   
+En interne de notre API nous allons demander à plusieurs fournisseurs (Autres APIs ou donnée RAW qui sont stockées chez nous).
+
+Chaque fournisseur va nous transmettre une donnée, une fois que tous les fournisseurs nous auront répondu, nous allons créer un tableau contenant toutes les données.   
+Le tableau sera ordonné d'abord par un indice de confiance que nous lui avons attribué, si deux données ont un score de confiance équivalent, elles seront alors ordonnées par date de mises à jour.
+
+Donc pour l'exemple, voici à quoi pourrait ressembler l'attribue adresse retournée par notre api :
+
+```
+adresse : [
+    {
+        value: {
+            numero: 5,
+            type_voie: "RUE,
+            voie: "du monde ",
+            code_postal: 66666,
+            commune: "Aillieur",
+        },
+        provider: "BASE RNA <Via API ASSO>"
+        last_update: 2022-01-01,
+        type: "object"
+    },
+    {
+    value: {
+            voie: "5 rue du monde",
+            code_postal: 66666,
+            commune: "Aillieur",
+        },
+        provider: "BASE SIREN <Via API ASSO>"
+        last_update: 2021-01-01,
+        type: "object"
+    },
+    ...
+]
+
+```
+
+
+### Partie 5 : Temps de réponse, limite et disponibilité du service
+
+Le temps de réponse de notre service dépend malheureusement de la rapidité d'autre APIs, nous ne pouvons pas garantir un temps de réponses.
+Nous avons néanmoins mis en place un système de cache, qui permet de limiter (une fois la mise en cache effectuée), la latence de réponses.
+
+Il n'y a pour le moment aucune limite, le service étant installée sur un système cloud permettant de scaler les performances en fonction des besoins, le seul limite technique est la capacité à notre MongoDB de répondre rapidement. Néanmoins, si vous prévoyez de fortement consommée notre APIs, n'hésitez pas à nous contacter pour que l'on puisse ensemble établir un plan d'action.
+
+Le service est disponible 24H/24H et 7J/7J
