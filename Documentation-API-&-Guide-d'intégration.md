@@ -71,9 +71,9 @@ Vous devriez recevoir une réponse au format :
 ```
 
 ### Partie 4 : Comprendre le retour
-Les données retournées dans via l'api ont un format qui permet d'identifier d'où viens la donnée et ça date de mises à jour.
+Les données retournées via l'API ont un format qui permet d'identifier d'où vient la donnée et sa date de mise à jour.
 
-Une donnée est représentée via le format :
+Une donnée est représentée selon le format :
 ```
 interface ProviderValue<T=unknown> {
     provider: string,
@@ -83,13 +83,11 @@ interface ProviderValue<T=unknown> {
 }
 ```
 
-Si plusieurs sources peuvent fournir la même donnée, alors le format est une liste contenant des objets (au format précédent), pour vous donnée un peu plus de contexte, admettons que vous souhaitez retrouver l'adresse d'un établissement X.   
-En interne de notre API nous allons demander à plusieurs fournisseurs (Autres APIs ou donnée RAW qui sont stockées chez nous).
+Si plusieurs sources peuvent fournir la même donnée, alors le format est une tableau contenant des objets ```ProviderValue``` ordonnés.
 
-Chaque fournisseur va nous transmettre une donnée, une fois que tous les fournisseurs nous auront répondu, nous allons créer un tableau contenant toutes les données.   
-Le tableau sera ordonné d'abord par un indice de confiance que nous lui avons attribué, si deux données ont un score de confiance équivalent, elles seront alors ordonnées par date de mises à jour.
+Pour donner un peu plus de contexte, admettons que vous souhaitez retrouver l'adresse d'un établissement X. En interne de notre API nous allons demander à plusieurs fournisseurs (autres APIs ou données RAW qui sont stockées chez nous) les informations concernant l'établissement X. Chaque fournisseur va nous transmettre ses données. Lorsque tous les fournisseurs nous auront répondu, nous créerons un tableau contenant les données de chaque fournisseur. Pour ordonner ce tableau, nous avons attribué un indice de confiance à chaque fournisseur. La donnée la plus fiable sera donc remontée en premier. Si deux données ont un score de confiance équivalent, elle seront alors ordonnées par date de mise à jour.
 
-Donc pour l'exemple, voici à quoi pourrait ressembler l'attribue adresse retournée par notre api :
+Donc pour l'exemple, voici à quoi pourrait ressembler l'attribut adresse retourné par notre API :
 
 ```
 adresse : [
