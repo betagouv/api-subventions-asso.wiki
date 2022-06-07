@@ -24,15 +24,15 @@ Si vous développez votre intégration avec TypeScript, vous pouvez retrouver to
 
 ### Partie 1 : Inscription à la plateforme
 
-Pour pouvoir utiliser l'api, vous devez disposer d'un compte utilisateur sur notre plateforme.
-La plateforme étant dédiée principalement aux agents de l'État, vous devez avoirs une adresse mail gouvernemental pour pouvoir vous inscrire.
+Pour pouvoir utiliser l'API, vous devez disposer d'un compte utilisateur sur notre plateforme.
+La plateforme étant dédiée principalement aux agents de l'État, vous devez avoir une adresse mail gouvernementale pour pouvoir vous inscrire.
 
 Vous pouvez vous inscrire soit : 
 - Via la plateforme : https://datasubvention.beta.gouv.fr/auth/signup
-- Via l'api : [/auth/signup](https://api-subvention-asso-prod.osc-secnum-fr1.scalingo.io/docs/#/Authentification%20Controller/Signup)
+- Via l'API : [/auth/signup](https://api-subvention-asso-prod.osc-secnum-fr1.scalingo.io/docs/#/Authentification%20Controller/Signup)
 
 Une fois inscrit, vous recevrez un mail pour activer votre compte.
-Une fois votre compte actif, vous pourrez commencer à utiliser la plateforme
+Une fois votre compte actif, vous pourrez commencer à utiliser la plateforme.
 
 ### Partie 2 : Connexion à la plateforme
 
