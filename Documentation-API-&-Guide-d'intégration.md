@@ -36,22 +36,22 @@ Une fois votre compte actif, vous pourrez commencer à utiliser la plateforme.
 
 ### Partie 2 : Connexion à la plateforme
 
-Pour le moment, l'api ne fait pas de distinction entre un utilisateur de la plateforme et un consommateur de l'api (une autre api, un logiciel, ext...).   
-Vous devez donc vous connectez comme un utilisateur lambda pour avoirs accès à votre token d'authentification.
+Pour le moment, l'API ne fait pas de distinction entre un utilisateur de la plateforme et un consommateur de l'API (une autre API, un logiciel, etc).   
+Vous devez donc vous connecter comme un utilisateur lambda pour avoir accès à votre token d'authentification.
 
-**`/!\ /!\ /!\ Un token d'authentification n'est valide que deux jours suivant la dernière requête à l'api /!\ /!\ /!\`**
+**`/!\ /!\ /!\ Un token d'authentification n'est valide que deux jours suivant la dernière requête à l'API /!\ /!\ /!\`**
 
 Cette limitation est liée à la non-distinction entre un utilisateur lambda et une autre plateforme.   
-Si vous consommez au moins une fois tous les deux jours l'api alors votre token ne devrais pas changer.
+Si vous consommez au moins une fois tous les deux jours l'API alors votre token ne devrait pas changer.
 
-Lien vers la documentation : [/auth/login](https://api-subvention-asso-prod.osc-secnum-fr1.scalingo.io/docs/#/Authentification%20Controller/Login) 
+Lien vers la documentation : [/auth/login](https://api-subvention-asso-prod.osc-secnum-fr1.scalingo.io/docs/#/Authentification%20Controller/Login).
 
-À la connexion, l'api vous renvoie un token et une date d'expiration ([Voir ici](https://github.com/betagouv/api-subventions-asso/blob/PROD/packages/dto/auth/LoginDtoResponse.ts)). Ce token est votre token d'authentification.
+À la connexion, l'API vous renvoie un token et une date d'expiration ([Voir ici](https://github.com/betagouv/api-subventions-asso/blob/PROD/packages/dto/auth/LoginDtoResponse.ts)). Ce token est votre token d'authentification.
 
-Pour authentifier vos prochaines requêtes à l'api, vous devez passer ce token via l'une de ces possibilités : 
+Pour authentifier vos prochaines requêtes à l'API, vous devez passer ce token via l'une de ces possibilités : 
  - Un attribut token dans le body de votre requête
  - Un attribut token dans la query de votre requête
- - Un attribut x-access-token dans les headers de votre requête (Cette solution est la plus élégante)
+ - Un attribut x-access-token dans les headers de votre requête (cette solution est la plus élégante)
 
 ### Partie 3 : Votre première requête
 
