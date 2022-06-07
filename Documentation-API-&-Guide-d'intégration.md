@@ -1,27 +1,26 @@
-Bienvenue dans la documentation de l'api Data.Subvention ! 
-Vous trouverez ici des explications sur le fonctionnement de l'api, vous trouverez également un guide d'intégration de l'api.
+Bienvenue dans la documentation de l'API Data.Subvention ! 
+Vous trouverez ici des explications sur le fonctionnement de l'API, vous trouverez également un guide d'intégration de l'API.
 
-En cas de question sur l'api, n'hésitez pas à nous contacter à contact@datasubvention.beta.gouv.fr.
+En cas de question sur l'API, n'hésitez pas à nous contacter à contact@datasubvention.beta.gouv.fr.
 
 ## Démarrage rapide de l'intégration
 
 ### Ce que vous devez savoir 
 
-L'API est en cours de développement et son évolution est assez rapide, en principe nous ne faisons pas de modification pouvant rendre votre intégration obsolète, néanmoins de nouvelles fonctionnalités sorte régulièrement, elles peuvent engendrer des effets de bord non-désirer.   
-Nous pouvons que vous encourage à vous tenir au courant de ses avancées.
+L'API est en cours de développement et son évolution est assez rapide. En principe nous ne faisons pas de modification bloquante pouvant rendre votre intégration obsolète. Néanmoins, les nouvelles fonctionnalités qui sortent régulièrement peuvent engendrer des effets de bord non désirés. Nous ne pouvons que vous encourager à vous tenir au courant des mises à jour.
 
-L'API est une api HTTP dont l'adresse se trouve [ICI](https://api-subvention-asso-prod.osc-secnum-fr1.scalingo.io/).   
-Vous pouvez retrouver le Swagger [ICI](https://api-subvention-asso-prod.osc-secnum-fr1.scalingo.io/docs).   
+L'API est une API HTTP accessible [ICI](https://api-subvention-asso-prod.osc-secnum-fr1.scalingo.io/).   
+Vous pouvez également retrouver le Swagger [ICI](https://api-subvention-asso-prod.osc-secnum-fr1.scalingo.io/docs).   
 
 Elle comprend une partie qui est accessible sans authentification qui contient :
-- Des routes pour l'inscription, la connections…
-- Des routes qui fournisse des données ouvertes (/open-data/quelque-chose)
+- Des routes pour l'inscription, la connection, etc
+- Des routes qui fournissent des données ouvertes (/open-data/xyz)
 
-La seconde partie est accessible uniquement après authentification, toutes les routes sont accessibles suite à une authentification sauf les routes dites "admin" qui elle ne sont accessibles qu'aux administrateurs de la plateforme.   
+La seconde partie est accessible uniquement après authentification. Toutes les routes sont accessibles suite à une authentification sauf les routes dites "admin"; qui elles ne sont accessibles qu'aux administrateurs de la plateforme.   
 
-À l'heure actuelle, l'api utilise exclusivement le format JSON pour ses entrées comme pour ses sorties. Plusieurs de format devraient être acceptés dans le futur (Pas de date de prévu pour le moment).
+À l'heure actuelle, l'API utilise exclusivement le format JSON pour ses entrées comme pour ses sorties. Plusieurs formats devraient être acceptés dans le futur (pas de date de prévu pour le moment).
 
-Si vous développez votre intégration avec TypeScript, vous pouvez retrouver tous les types de retour [ici](https://github.com/betagouv/api-subventions-asso/tree/PROD/packages/dto)
+Si vous développez votre intégration avec TypeScript, vous pouvez retrouver tous les types de retour [ICI](https://github.com/betagouv/api-subventions-asso/tree/PROD/packages/dto).
 
 ### Partie 1 : Inscription à la plateforme
 
