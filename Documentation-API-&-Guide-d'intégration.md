@@ -5,7 +5,7 @@ En cas de question sur l'api, n'hésitez pas à nous contacter à contact@datasu
 
 ## Démarrage rapide de l'intégration
 
-### Ce que vous devez savoir : 
+### Ce que vous devez savoir 
 
 L'API est en cours de développement et son évolution est assez rapide, en principe nous ne faisons pas de modification pouvant rendre votre intégration obsolète, néanmoins de nouvelles fonctionnalités sorte régulièrement, elles peuvent engendrer des effets de bord non-désirer.   
 Nous pouvons que vous encourage à vous tenir au courant de ses avancées.
