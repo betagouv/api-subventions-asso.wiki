@@ -57,7 +57,6 @@ Pour authentifier vos prochaines requêtes à l'API, vous devez passer ce token 
 
 Pour l'exemple, nous allons récupérer les informations sur l'association MOUVEMENT ATD QUART MONDE (RNA: W751003066).
 
-
 `
 curl --location --request GET 'API_LINK/search/association/W751003066' --header 'x-access-token: TOKEN_AUTH'
 `
@@ -118,12 +117,11 @@ adresse : [
 
 ```
 
-
 ### Partie 5 : Temps de réponse, limite et disponibilité du service
 
-Le temps de réponse de notre service dépend malheureusement de la rapidité d'autre APIs, nous ne pouvons pas garantir un temps de réponses.
-Nous avons néanmoins mis en place un système de cache, qui permet de limiter (une fois la mise en cache effectuée), la latence de réponses.
+Puisque notre service dépend d'autres APIs, nous ne pouvons malheureusement pas garantir un temps de réponses précis.
+Nous avons néanmoins mis en place un système de cache, qui permet de limiter (une fois la mise en cache effectuée) la latence de réponses.
 
-Il n'y a pour le moment aucune limite, le service étant installée sur un système cloud permettant de scaler les performances en fonction des besoins, le seul limite technique est la capacité à notre MongoDB de répondre rapidement. Néanmoins, si vous prévoyez de fortement consommée notre APIs, n'hésitez pas à nous contacter pour que l'on puisse ensemble établir un plan d'action.
+Il n'y a pour le moment aucune limite, le service étant installé sur un système cloud permettant de faire évoluer les performances en fonction des besoins. La seule limite technique réside dans la capacité de notre base MongoDB à répondre rapidement. Néanmoins, si vous prévoyez de fortement consommer notre APIs, n'hésitez pas à nous contacter pour que l'on puisse ensemble établir un plan d'action.
 
-Le service est disponible 24H/24H et 7J/7J
+Le service est disponible 24H/24H et 7J/7J.
