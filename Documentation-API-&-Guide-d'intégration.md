@@ -1,7 +1,7 @@
 Bienvenue dans la documentation de l'API Data.Subvention ! 
 Vous trouverez ici des explications sur le fonctionnement de l'API, vous trouverez également un guide d'intégration de l'API.
 
-En cas de question sur l'API, n'hésitez pas à nous contacter à contact@datasubvention.beta.gouv.fr.
+En cas de question sur l'API, n'hésitez pas à nous contacter à api@datasubvention.beta.gouv.fr.
 
 ## Démarrage rapide de l'intégration
 
