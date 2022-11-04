@@ -23,48 +23,48 @@ La seconde partie est accessible uniquement après authentification. Toutes les 
 Si vous développez votre intégration avec TypeScript, vous pouvez retrouver tous les types de retour [ICI](https://github.com/betagouv/api-subventions-asso/tree/PROD/packages/dto).
 
 ## Les comptes
-L'API peut être consommé grâce à deux types de compte, un compte utilisateur ou un compte consommateur.
+L'API peut être consommée grâce à deux types de compte, un compte utilisateur ou un compte consommateur.
 
 ------------
 #### Le compte utilisateur
 
-Il s'agit du compte par défaut sur notre plateforme, grâce celui-ci, vous avez accès à la plupart de routes disponible dans l'api. Mais via ce type de compte, l'authentification n'est valide seulement pendant deux jours, après quoi il faudra vous reconnecter.
+Il s'agit du compte par défaut sur notre plateforme, grâce à celui-ci, vous avez accès à la plupart de routes disponibles dans l'API. Avec ce type de compte l'authentification n'est valide que sur une période de deux jours, après quoi il faudra vous reconnecter.
 
 #### Le compte consommateur
 
-Le compte consommateur a été créer spécialement pour les développeurs souhaitant intégrer les données de notre api dans leurs systèmes.
-Il donne accès au même ressource qu'un compte utilisateur, mais permet une authentification qui n'est pas limitée dans le temps grâce à une clé API.
+Le compte consommateur a été créé spécialement pour les développeurs souhaitant intégrer les données de notre API dans leurs systèmes.
+Il donne accès aux mêmes ressources qu'un compte utilisateur, mais permet une authentification qui n'est pas limitée dans le temps grâce à une clé API.
 
 --------------------------------------------------------
 
-Ici, nous ne parlerons que de l'utilisation en tant que consommateur de l'api (Les compte utilisateur ayant pour but d'être attribuée à une personne physique)
+Ici, nous ne parlerons que de l'utilisation en tant que consommateur de l'API (Les comptes utilisateurs ayant pour but d'êtres attribués à des personnes physiques)
 
 ### Partie 1 : Inscription à la plateforme
 
 Pour pouvoir utiliser l'API, vous devez disposer d'un compte consommateur sur notre plateforme.
 
-Pour votre inscription en tant que consommateur, vous devez nous contactez à api@datasubvention.beta.gouv.fr.
+Pour initier la création d'un compte consommateur, vous devez nous contactez par mail à api@datasubvention.beta.gouv.fr.
 
-L'accès à nos données étant limitée aux agents du gouvernement français, nous validons l'inscription à la main pour être sûr que vous répondiez bien à cette règle.
+L'accès à nos données étant limité aux agents du gouvernement français, nous validons l'inscription à la main pour être sûr que vous répondiez bien à cette règle.
 
-Une fois l'inscription validée par nos services, vous recevrez un mail qui permettra d'activer votre compte consommateur via notre interface web.
+Une fois l'inscription validée par nos services, vous recevrez un mail qui permettra d'activer votre compte consommateur sur notre interface web.
 
-Une fois que votre compte est actif, vous pouvez utiliser l'interface web pour commencer à explorer les données disponibles.
+Une fois votre compte activé, vous pourrez utiliser l'interface web et commencer à explorer les données disponibles.
 
 ### Partie 2 : Première connexion à la plateforme
 
-Pour consommer l'API directement, vous devez récupère votre token d'authentification unique.
-Celui-ci n'a pas de date d'expiration et sera le même tout le long de votre utilisation de notre api, il diffère du token de connexion qui lui n'est utilisable que dans les deux jours suivant ça création.
+Pour consommer l'API directement, vous devez récupérer votre token d'authentification unique.
+Celui-ci n'a pas de date d'expiration et sera le même tout le long de votre utilisation de l'API. Il diffère du token de connexion qui lui n'est utilisable que dans les deux jours suivant sa création.
 
 Pour récupérer ce token, vous devez d'abord vous connecter avec votre compte utilisateur (via le couple email et mot de passe).
 
 Lien vers la documentation de connexion : [/auth/login](https://api-subvention-asso-prod.osc-secnum-fr1.scalingo.io/docs/#/Authentification%20Controller/Login).
 
-À la connexion, l'API vous renvoie votre utilisateur et c'est information d'authentification.
-Dans ces informations se trouve votre token d'authentification (user.jwt.token)
+À la connexion, l'API renvoi les données liées à votre compte utilisateur, dont les informations d'authentification.
+Dans ces informations se trouve votre token d'authentification (user.jwt.token).
 ([Voir ici](https://github.com/betagouv/api-subventions-asso/blob/PROD/packages/dto/user/UserDto.ts#L12)). 
 
-Pour authentifier vos prochaines requêtes à l'API, vous devez passer ce token via l'une de ces possibilités : 
+Pour authentifier vos prochaines requêtes à l'API, vous devez passer ce token en utilisant au choix : 
  - Un attribut token dans le body de votre requête
  - Un attribut token dans la query de votre requête
  - Un attribut x-access-token dans les headers de votre requête (cette solution est la plus élégante)
@@ -76,7 +76,7 @@ Maintenant que vous avez récupéré votre token temporaire, il vous faut récup
 
 Il vous suffit d'envoyer une requête GET à [/consumer/token](https://api-subvention-asso-prod.osc-secnum-fr1.scalingo.io/docs/#/Consumer%20Controller/GetToken).
 
-Le token que vous récupérer est votre token unique, vous devez l'utiliser pour tous l'autre appel à l'api à la place du token temporaire. 
+Le token que vous récupérer est votre token unique, vous devez l'utiliser pour tous ls autres appels à l'API à la place du token temporaire. 
 
 
 ### Partie 4 : Votre première requête
@@ -108,7 +108,7 @@ interface ProviderValue<T=unknown> {
 
 Si plusieurs sources peuvent fournir la même donnée, alors le format est une tableau contenant des objets ```ProviderValue``` ordonnés.
 
-Pour donner un peu plus de contexte, admettons que vous souhaitez retrouver l'adresse d'un établissement X. En interne de notre API nous allons demander à plusieurs fournisseurs (autres APIs ou données RAW qui sont stockées chez nous) les informations concernant l'établissement X. Chaque fournisseur va nous transmettre ses données. Lorsque tous les fournisseurs nous auront répondu, nous créerons un tableau contenant les données de chaque fournisseur. Pour ordonner ce tableau, nous avons attribué un indice de confiance à chaque fournisseur. La donnée la plus fiable sera donc remontée en premier. Si deux données ont un score de confiance équivalent, elle seront alors ordonnées par date de mise à jour.
+Pour donner un peu plus de contexte, admettons que vous souhaitiez retrouver l'adresse d'un établissement X. En interne de notre API nous allons demander à plusieurs fournisseurs (autres APIs ou données RAW qui sont stockées en interne) les informations concernant l'établissement X. Chaque fournisseur va nous transmettre ses données. Lorsque tous les fournisseurs nous auront répondu, nous créerons un tableau contenant les données de chaque fournisseur. Pour ordonner ce tableau, nous avons attribué un indice de confiance à chaque fournisseur. La donnée la plus fiable sera donc remontée en premier. Si deux données ont un score de confiance équivalent, elles seront alors ordonnées par date de mise à jour.
 
 Donc pour l'exemple, voici à quoi pourrait ressembler l'attribut adresse retourné par notre API :
 
@@ -143,8 +143,8 @@ adresse : [
 
 ### Partie 6 : Temps de réponse, limite et disponibilité du service
 
-Puisque notre service dépend d'autres APIs, nous ne pouvons malheureusement pas garantir un temps de réponses précis.
-Nous avons néanmoins mis en place un système de cache, qui permet de limiter (une fois la mise en cache effectuée) la latence de réponses.
+Puisque notre service dépend d'autres APIs, nous ne pouvons malheureusement pas garantir un temps de réponse précis.
+Nous avons néanmoins mis en place un système de cache qui permet de limiter (une fois la mise en cache effectuée) la latence de réponses.
 
 Il n'y a pour le moment aucune limite, le service étant installé sur un système cloud permettant de faire évoluer les performances en fonction des besoins. La seule limite technique réside dans la capacité de notre base MongoDB à répondre rapidement. Néanmoins, si vous prévoyez de fortement consommer notre APIs, n'hésitez pas à nous contacter pour que l'on puisse ensemble établir un plan d'action.
 
