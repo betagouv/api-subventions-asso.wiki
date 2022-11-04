@@ -28,62 +28,71 @@ L'API peut être consommée grâce à deux types de compte, un compte utilisateu
 ------------
 #### Le compte utilisateur
 
-Il s'agit du compte par défaut sur notre plateforme, grâce à celui-ci, vous avez accès à la plupart de routes disponibles dans l'API. Avec ce type de compte l'authentification n'est valide que sur une période de deux jours, après quoi il faudra vous reconnecter.
+Il s'agit du compte par défaut sur notre plateforme, grâce à celui-ci, vous avez accès à la plupart de routes. Avec ce type de compte, l'authentification n'est valide que sur une période de deux jours, après quoi il faudra vous reconnecter.
 
 #### Le compte consommateur
 
 Le compte consommateur a été créé spécialement pour les développeurs souhaitant intégrer les données de notre API dans leurs systèmes.
-Il donne accès aux mêmes ressources qu'un compte utilisateur, mais permet une authentification qui n'est pas limitée dans le temps grâce à une clé API.
+Il donne accès aux mêmes ressources qu'un compte utilisateur, mais permet une authentification qui n'est pas limitée dans le temps.
 
 --------------------------------------------------------
 
-Ici, nous ne parlerons que de l'utilisation en tant que consommateur de l'API (Les comptes utilisateurs ayant pour but d'êtres attribués à des personnes physiques)
+Ici, nous ne parlerons que de l'utilisation en tant que consommateur de l'API (Les comptes utilisateurs ayant pour but d'êtres attribués à des personnes physiques).
 
 ### Partie 1 : Inscription à la plateforme
 
-Pour pouvoir utiliser l'API, vous devez disposer d'un compte consommateur sur notre plateforme.
-
 Pour initier la création d'un compte consommateur, vous devez nous contactez par mail à api@datasubvention.beta.gouv.fr.
 
-L'accès à nos données étant limité aux agents du gouvernement français, nous validons l'inscription à la main pour être sûr que vous répondiez bien à cette règle.
+L'accès à nos données étant limité aux agents du gouvernement français, nous validons à la main la création des comptes consommateurs.
 
-Une fois l'inscription validée par nos services, vous recevrez un mail qui permettra d'activer votre compte consommateur sur notre interface web.
+Vous recevrez ensuite un mail qui vous permettra d'activer votre compte.
 
-Une fois votre compte activé, vous pourrez utiliser l'interface web et commencer à explorer les données disponibles.
+Une fois ce dernier activé, vous pourrez vous connecter à la plateforme web.
 
-### Partie 2 : Première connexion à la plateforme
+### Partie 2 : Connexion à l'API en tant qu'utilisateur
 
-Pour consommer l'API directement, vous devez récupérer votre token d'authentification unique.
-Celui-ci n'a pas de date d'expiration et sera le même tout le long de votre utilisation de l'API. Il diffère du token de connexion qui lui n'est utilisable que dans les deux jours suivant sa création.
+Pour se connecter à la plateforme, envoyez une requête POST à [/auth/login](https://api-subvention-asso-prod.osc-secnum-fr1.scalingo.io/docs/#/Authentification%20Controller/Login) avec vos identifiants.
 
-Pour récupérer ce token, vous devez d'abord vous connecter avec votre compte utilisateur (via le couple email et mot de passe).
+`
+curl -X 'POST'
+  '$API_LINK/auth/login'
+  -H 'accept: application/json'
+  -H 'Content-Type: application/json'
+  -d '{
+  "password": "string",
+  "email": "string"
+}'
+`
 
-Lien vers la documentation de connexion : [/auth/login](https://api-subvention-asso-prod.osc-secnum-fr1.scalingo.io/docs/#/Authentification%20Controller/Login).
-
-À la connexion, l'API renvoi les données liées à votre compte utilisateur, dont les informations d'authentification.
-Dans ces informations se trouve votre token d'authentification (user.jwt.token).
+La requête de connexion renvoi les données liées au compte utilisateur. Dans ces informations se trouve votre token d'authentification (user.jwt.token).
 ([Voir ici](https://github.com/betagouv/api-subventions-asso/blob/PROD/packages/dto/user/UserDto.ts#L12)). 
 
-Pour authentifier vos prochaines requêtes à l'API, vous devez passer ce token en utilisant au choix : 
+Ce token utilisateur n'est valable que deux jours.
+
+Pour l'utiliser, voir la partie 4.
+
+### Partie 3 : Récupération du token consommateur
+
+Il vous suffit d'envoyer une requête GET à [/consumer/token](https://api-subvention-asso-prod.osc-secnum-fr1.scalingo.io/docs/#/Consumer%20Controller/GetToken).
+
+Le token que vous récupérer est votre token unique, vous pouvez l'utiliser pour tous les autres appels à l'API.
+
+Ce token a une durée de vie illimitée.
+
+Pour l'utiliser, voir la partie 4.
+
+### Partie 4 : Envoyer une requête authentifiée
+
+Pour authentifier une requêtes, vous devez passer un token (utilisateur ou consommateur) en utilisant au choix : 
  - Un attribut token dans le body de votre requête
  - Un attribut token dans la query de votre requête
  - Un attribut x-access-token dans les headers de votre requête (cette solution est la plus élégante)
 
-### Partie 3 : Récupération du token d'authentification unique
-
-
-Maintenant que vous avez récupéré votre token temporaire, il vous faut récupérer le token d'authentification unique.
-
-Il vous suffit d'envoyer une requête GET à [/consumer/token](https://api-subvention-asso-prod.osc-secnum-fr1.scalingo.io/docs/#/Consumer%20Controller/GetToken).
-
-Le token que vous récupérer est votre token unique, vous devez l'utiliser pour tous ls autres appels à l'API à la place du token temporaire. 
-
-
-### Partie 4 : Votre première requête
+### Partie 5 : Votre première requête
 
 Pour l'exemple, nous allons récupérer les informations sur l'association MOUVEMENT ATD QUART MONDE (RNA: W751003066).
 
-`curl --location --request GET 'API_LINK/association/W751003066' --header 'x-access-token: UNIQUE_AUTH_TOKEN'`
+`curl --location --request GET '$API_LINK/association/W751003066' --header 'x-access-token: UNIQUE_AUTH_TOKEN'`
 
 Vous devriez recevoir une réponse au format :
 ```
@@ -93,7 +102,7 @@ Vous devriez recevoir une réponse au format :
 }
 ```
 
-### Partie 5 : Comprendre le retour
+### Partie 6 : Comprendre le retour
 Les données retournées via l'API ont un format qui permet d'identifier d'où vient la donnée et sa date de mise à jour.
 
 Une donnée est représentée selon le format :
@@ -141,7 +150,7 @@ adresse : [
 
 ```
 
-### Partie 6 : Temps de réponse, limite et disponibilité du service
+### Partie 7 : Temps de réponse, limite et disponibilité du service
 
 Puisque notre service dépend d'autres APIs, nous ne pouvons malheureusement pas garantir un temps de réponse précis.
 Nous avons néanmoins mis en place un système de cache qui permet de limiter (une fois la mise en cache effectuée) la latence de réponses.
@@ -149,3 +158,4 @@ Nous avons néanmoins mis en place un système de cache qui permet de limiter (u
 Il n'y a pour le moment aucune limite, le service étant installé sur un système cloud permettant de faire évoluer les performances en fonction des besoins. La seule limite technique réside dans la capacité de notre base MongoDB à répondre rapidement. Néanmoins, si vous prévoyez de fortement consommer notre APIs, n'hésitez pas à nous contacter pour que l'on puisse ensemble établir un plan d'action.
 
 Le service est disponible 24H/24H et 7J/7J.
+****
