@@ -97,7 +97,7 @@ Pour l'exemple, nous allons récupérer les informations sur l'association MOUVE
 Vous devriez recevoir une réponse au format :
 ```
 {
-   sucess: true,
+   success: true,
    association: // Les données sur l'association
 }
 ```
