@@ -16,7 +16,7 @@ Elle comprend une partie qui est accessible sans authentification qui contient :
 - Des routes pour l'inscription, la connexion, etc
 - Des routes qui fournissent des données ouvertes (/open-data/xyz)
 
-La seconde partie est accessible uniquement après authentification. Toutes les routes sont accessibles suite à une authentification sauf les routes dites "admin"; qui elles ne sont accessibles qu'aux administrateurs de la plateforme.   
+La seconde partie est accessible uniquement après authentification. Toutes les routes sont accessibles suite à une authentification sauf les routes dites "admin"; qui elles, ne sont accessibles qu'aux administrateurs de la plateforme.   
 
 À l'heure actuelle, l'API utilise exclusivement le format JSON pour ses entrées comme pour ses sorties. Plusieurs formats devraient être acceptés dans le futur (pas de date de prévu pour le moment).
 
@@ -28,7 +28,7 @@ L'API peut être consommée grâce à deux types de compte, un compte utilisateu
 ------------
 #### Le compte utilisateur
 
-Il s'agit du compte par défaut sur notre plateforme, grâce à celui-ci, vous avez accès à la plupart de routes. Avec ce type de compte, l'authentification n'est valide que sur une période de deux jours, après quoi il faudra vous reconnecter.
+Il s'agit du compte par défaut sur notre plateforme, grâce à celui-ci, vous avez accès à la plupart des routes. Avec ce type de compte, l'authentification n'est valide que sur une période de deux jours, après quoi il faudra vous reconnecter.
 
 #### Le compte consommateur
 
@@ -64,7 +64,7 @@ curl -X 'POST'
 }'
 `
 
-La requête de connexion renvoi les données liées au compte utilisateur. Dans ces informations se trouve votre token d'authentification (user.jwt.token).
+La requête de connexion renvoie les données liées au compte utilisateur. Dans ces informations se trouve votre token d'authentification (user.jwt.token).
 ([Voir ici](https://github.com/betagouv/api-subventions-asso/blob/PROD/packages/dto/user/UserDto.ts#L12)). 
 
 Ce token utilisateur n'est valable que deux jours.
@@ -75,7 +75,7 @@ Pour l'utiliser, voir la partie 4.
 
 Il vous suffit d'envoyer une requête GET à [/consumer/token](https://api-subvention-asso-prod.osc-secnum-fr1.scalingo.io/docs/#/Consumer%20Controller/GetToken).
 
-Le token que vous récupérer est votre token unique, vous pouvez l'utiliser pour tous les autres appels à l'API.
+Le token que vous récupérez est votre token unique, vous pouvez l'utiliser pour tous les autres appels à l'API.
 
 Ce token a une durée de vie illimitée.
 
@@ -83,7 +83,7 @@ Pour l'utiliser, voir la partie 4.
 
 ### Partie 4 : Envoyer une requête authentifiée
 
-Pour authentifier une requêtes, vous devez passer un token (utilisateur ou consommateur) en utilisant au choix : 
+Pour authentifier une requête, vous devez passer un token (utilisateur ou consommateur) en utilisant au choix : 
  - Un attribut token dans le body de votre requête
  - Un attribut token dans la query de votre requête
  - Un attribut x-access-token dans les headers de votre requête (cette solution est la plus élégante)
