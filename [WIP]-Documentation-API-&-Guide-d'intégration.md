@@ -115,7 +115,7 @@ interface ProviderValue<T=unknown> {
 }
 ```
 
-Si plusieurs sources peuvent fournir la même donnée, alors le format est une tableau contenant des objets ```ProviderValue``` ordonnés.
+Si plusieurs sources peuvent fournir la même donnée, alors le format est un tableau contenant des objets ```ProviderValue``` ordonnés.
 
 Pour donner un peu plus de contexte, admettons que vous souhaitiez retrouver l'adresse d'un établissement X. En interne de notre API nous allons demander à plusieurs fournisseurs (autres APIs ou données RAW qui sont stockées en interne) les informations concernant l'établissement X. Chaque fournisseur va nous transmettre ses données. Lorsque tous les fournisseurs nous auront répondu, nous créerons un tableau contenant les données de chaque fournisseur. Pour ordonner ce tableau, nous avons attribué un indice de confiance à chaque fournisseur. La donnée la plus fiable sera donc remontée en premier. Si deux données ont un score de confiance équivalent, elles seront alors ordonnées par date de mise à jour.
 
@@ -153,9 +153,9 @@ adresse : [
 ### Partie 7 : Temps de réponse, limite et disponibilité du service
 
 Puisque notre service dépend d'autres APIs, nous ne pouvons malheureusement pas garantir un temps de réponse précis.
-Nous avons néanmoins mis en place un système de cache qui permet de limiter (une fois la mise en cache effectuée) la latence de réponses.
+Nous avons néanmoins mis en place un système de cache qui permet de limiter (une fois la mise en cache effectuée) la latence de réponse.
 
-Il n'y a pour le moment aucune limite, le service étant installé sur un système cloud permettant de faire évoluer les performances en fonction des besoins. La seule limite technique réside dans la capacité de notre base MongoDB à répondre rapidement. Néanmoins, si vous prévoyez de fortement consommer notre APIs, n'hésitez pas à nous contacter pour que l'on puisse ensemble établir un plan d'action.
+Il n'y a pour le moment aucune limite, le service étant installé sur un système cloud permettant de faire évoluer les performances en fonction des besoins. La seule limite technique réside dans la capacité de notre base MongoDB à répondre rapidement. Néanmoins, si vous prévoyez de fortement consommer notre API, n'hésitez pas à nous contacter pour que l'on puisse ensemble établir un plan d'action.
 
 Le service est disponible 24H/24H et 7J/7J.
 ****
