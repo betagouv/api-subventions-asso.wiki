@@ -54,8 +54,7 @@ Une fois ce dernier activé, vous pourrez vous connecter à la plateforme web.
 Pour se connecter à la plateforme, envoyez une requête POST à [/auth/login](https://api-subvention-asso-prod.osc-secnum-fr1.scalingo.io/docs/#/Authentification%20Controller/Login) avec vos identifiants.
 
 `
-curl -X 'POST'
-  '$API_LINK/auth/login'
+curl '$API_LINK/auth/login'
   -H 'accept: application/json'
   -H 'Content-Type: application/json'
   -d '{
