@@ -83,7 +83,6 @@ Pour l'utiliser, voir la partie 4.
 ### Partie 4 : Envoyer une requête authentifiée
 
 Pour authentifier une requête, vous devez passer un token (utilisateur ou consommateur) en utilisant au choix : 
- - Un attribut token dans le body de votre requête
  - Un attribut token dans la query de votre requête
  - Un attribut x-access-token dans les headers de votre requête (cette solution est la plus élégante)
 
