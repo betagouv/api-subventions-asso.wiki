@@ -1,0 +1,1 @@
+Pour chaque demande on affiche un statut qui est mappé depuis les informations des différents providers via [cette grille de lecture](https://docs.google.com/spreadsheets/d/1BKVvn3tSVomTyYXTWyN9PiL3Pyt-WSw8V2plrQYiRgQ/edit#gid=1786670237)
