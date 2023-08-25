@@ -1,4 +1,4 @@
-Si vous avez des questions sur les données, vous pouvez nous contacter contact@[datasubvention.beta.gouv.fr](mailto:datasubvention@beta.gouv.fr)
+Si vous avez des questions sur les données, vous pouvez [nous contacter](mailto:contact@datasubvention.beta.gouv.fr).
 
 Les données sont ouvertes via ce lien : https://api-subvention-asso-prod.osc-secnum-fr1.scalingo.io/docs/
 
