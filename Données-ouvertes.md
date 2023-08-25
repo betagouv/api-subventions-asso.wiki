@@ -69,4 +69,4 @@ L’ensemble des subventions accordées et versées par les collectivités et/ou
 
 Les subventions accordées par les Services de l’Etat n’utilisant pas un des fournisseurs listées ci-dessus. Les subventions versées seront présentes pour l’ensemble des services de l’Etat. 
 
-Si vous remarquez des incohérences ou si vous avez des questions afin de mieux comprendre la lecture de nos données, vous pouvez nous envoyer un e-mail à contact@[datasubvention.beta.gouv.fr](mailto:datasubvention@beta.gouv.fr)
+Si vous remarquez des incohérences ou si vous avez des questions afin de mieux comprendre la lecture de nos données, vous pouvez nous envoyer un e-mail à [contact@datasubvention.beta.gouv.fr](mailto:contact@datasubvention.beta.gouv.fr)
