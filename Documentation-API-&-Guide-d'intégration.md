@@ -51,7 +51,7 @@ Une fois ce dernier activé, vous pourrez vous connecter à la plateforme web.
 
 ### Partie 2 : Connexion à l'API en tant qu'utilisateur
 
-Pour se connecter à la plateforme, envoyez une requête POST à [/auth/login](https://api-subvention-asso-prod.osc-secnum-fr1.scalingo.io/docs/#/Authentification%20Controller/Login) avec vos identifiants.
+Pour se connecter à la plateforme, envoyez une requête POST à [/auth/login](http://api.datasubvention.beta.gouv.fr/docs/#/Authentification%20Controller/Login) avec vos identifiants.
 
 `
 curl '$API_LINK/auth/login'
@@ -72,7 +72,7 @@ Pour l'utiliser, voir la partie 4.
 
 ### Partie 3 : Récupération du token consommateur
 
-Il vous suffit d'envoyer une requête GET à [/consumer/token](https://api-subvention-asso-prod.osc-secnum-fr1.scalingo.io/docs/#/Consumer%20Controller/GetToken).
+Il vous suffit d'envoyer une requête GET à [/consumer/token](http://api.datasubvention.beta.gouv.fr/docs/#/Consumer%20Controller/GetToken).
 
 Le token que vous récupérez est votre token unique, vous pouvez l'utiliser pour tous les autres appels à l'API.
 
