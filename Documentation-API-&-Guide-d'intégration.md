@@ -9,8 +9,8 @@ En cas de question sur l'API, n'hésitez pas à nous contacter à api@datasubven
 
 L'API est en cours de développement et son évolution est assez rapide. En principe nous ne faisons pas de modification bloquante pouvant rendre votre intégration obsolète. Néanmoins, les nouvelles fonctionnalités qui sortent régulièrement peuvent engendrer des effets de bord non désirés. Nous ne pouvons que vous encourager à vous tenir au courant des mises à jour.
 
-L'API est une API HTTP, accessible à l'adresse https://api-subvention-asso-prod.osc-secnum-fr1.scalingo.io/.   
-Vous pouvez également retrouver le Swagger [ICI](https://api-subvention-asso-prod.osc-secnum-fr1.scalingo.io/docs).   
+L'API est une API HTTP, accessible à l'adresse http://api.datasubvention.beta.gouv.fr/.   
+Vous pouvez également retrouver le Swagger [ICI](http://api.datasubvention.beta.gouv.fr/docs).   
 
 Elle comprend une partie qui est accessible sans authentification qui contient :
 - Des routes pour l'inscription, la connexion, etc
