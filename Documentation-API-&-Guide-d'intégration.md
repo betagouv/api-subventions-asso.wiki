@@ -152,7 +152,7 @@ adresse : [
 Puisque notre service dépend d'autres APIs, nous ne pouvons malheureusement pas garantir un temps de réponse précis.
 Nous avons néanmoins mis en place un système de cache qui permet de limiter (une fois la mise en cache effectuée) la latence de réponse.
 
-Il n'y a pour le moment aucune limite, le service étant installé sur un système cloud permettant de faire évoluer les performances en fonction des besoins. La seule limite technique réside dans la capacité de notre base MongoDB à répondre rapidement. Néanmoins, si vous prévoyez de fortement consommer notre API, n'hésitez pas à nous contacter pour que l'on puisse ensemble établir un plan d'action.
+Chaque consommateur est limité à 80 requêtes par minutes
 
 Le service est disponible 24H/24H et 7J/7J.
 ****
